@@ -15,6 +15,12 @@ public class MemberController : Controller
     {
         _memberService = memberService;
     }
+
+    [HttpPost(Name = "AddMember")]
+    public IActionResult AddMember(Member member)
+    {
+        return Ok(_memberService.Add(member));
+    }
     
 
     // GET
@@ -41,5 +47,20 @@ public class MemberController : Controller
     public IActionResult DeleteMember(int id)
     {
         return Ok(_memberService.Delete(id));
+    }
+
+    
+    // TODO: Check the function of search method
+    // GET: api/Member/search
+    [HttpGet("search")]
+    public IActionResult SearchMember([FromQuery] MemberSearchDto memberSearchDto)
+    {
+        return Ok(_memberService.SearchMember(memberSearchDto));
+    }
+
+    [HttpGet("paginated")]
+    public IActionResult GetAllPaginated([FromQuery] PaginatedDto paginatedListDto)
+    {
+        return Ok(_memberService.GetMembersPaginated(paginatedListDto));
     }
 }

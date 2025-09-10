@@ -15,8 +15,14 @@ public class SessionController : Controller
         _sessionService = sessionService;
     }
 
+    [HttpGet(Name = "GetSessions")]
+    public IActionResult GetSessions()
+    {
+        return Ok(_sessionService.GetSessions());
+    }
+
     [HttpPost(Name = "GetFilteredSessions")]
-    public IActionResult GetFilteredSessions(Session session)
+    public IActionResult GetFilteredSessions([FromBody] Session session)
     {
         return Ok(_sessionService.FilterSessions(session));
     }

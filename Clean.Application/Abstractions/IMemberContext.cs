@@ -13,4 +13,8 @@ public interface IMemberContext
     bool UpdateMember(Member member);
 
     bool DeleteMember(int id);
+
+    List<MemberDto> SearchMember(MemberSearchDto memberSearchDto);
+
+    PaginatedListDto<MemberDto> GetPaginated(PaginatedDto paginatedDto);
 }

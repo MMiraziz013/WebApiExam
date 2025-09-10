@@ -37,4 +37,14 @@ public class MemberService : IMemberService
     {
         return _context.DeleteMember(id);
     }
+
+    public List<MemberDto> SearchMember(MemberSearchDto memberSearchDto)
+    {
+        return _context.SearchMember(memberSearchDto);
+    }
+
+    public PaginatedListDto<MemberDto> GetMembersPaginated(PaginatedDto paginatedDto)
+    {
+        return _context.GetPaginated(paginatedDto);
+    }
 }

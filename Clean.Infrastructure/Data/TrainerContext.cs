@@ -35,7 +35,7 @@ public class TrainerContext : ITrainerContext
                       fullname as FullName,
                       specialization as Specialization,
                       rateperhour as RatePerHour
-                      from trainers;
+                      from trainers order by id;
                       """;
             var list = conn.Query<Trainer>(sql);
             return list.ToList();
@@ -55,7 +55,7 @@ public class TrainerContext : ITrainerContext
                       from trainers
                       where id = @Id
                       """;
-            var trainer = conn.QueryFirstOrDefault(sql, new { Id = id });
+            var trainer = conn.QueryFirstOrDefault<Trainer>(sql, new { Id = id });
             return trainer;
         }
     }
@@ -85,7 +85,7 @@ public class TrainerContext : ITrainerContext
                       delete from trainers
                       where id = @Id
                       """;
-            var isDeleted = conn.Execute(sql);
+            var isDeleted = conn.Execute(sql, new {Id = id});
             return isDeleted == 1;
         }
     }
